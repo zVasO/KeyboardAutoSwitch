@@ -133,6 +133,13 @@ Style conforme HIG, avec une barre latérale d'onglets façon Réglages Système
 ### 5.3 Premier lancement
 Si l'autorisation est absente : panneau d'accueil expliquant pourquoi elle est nécessaire et bouton direct vers le bon volet des Réglages Système.
 
+**Pré-remplissage intelligent du mapping :** au tout premier lancement (mapping vide), pour chaque clavier détecté, `MappingStore` propose un défaut modifiable :
+- Clavier **intégré** (`isBuiltIn == true`) → disposition **French** (premier identifiant de disposition française installé, ex. `com.apple.keylayout.French`).
+- Clavier **externe** → **U.S. International** si installée, sinon **U.S.**
+- Si la disposition cible n'est pas installée → laisser « None » (pas de bascule) plutôt que deviner faux.
+
+Le défaut est appliqué **par appareil, la première fois qu'il est vu** (et non via un drapeau global unique). Ainsi un clavier externe branché plus tard reçoit aussi son défaut U.S. International. Une fois qu'un appareil a un mapping (même « None » choisi explicitement), l'app ne le ré-écrase plus : l'utilisateur garde la main.
+
 ---
 
 ## 6. Flux de données
