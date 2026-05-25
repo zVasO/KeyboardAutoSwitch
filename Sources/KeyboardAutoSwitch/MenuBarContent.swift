@@ -18,8 +18,8 @@ struct MenuBarContent: View {
 
         Divider()
 
-        SettingsLink {
-            Text("Settings…")
+        Button("Settings…") {
+            SettingsWindowController.shared.show(state: state)
         }
         .keyboardShortcut(",", modifiers: .command)
 

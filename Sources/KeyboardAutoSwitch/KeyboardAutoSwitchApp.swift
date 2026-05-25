@@ -12,9 +12,5 @@ struct KeyboardAutoSwitchApp: App {
             Image(systemName: state.menuBarSymbolName)
         }
         .menuBarExtraStyle(.menu)
-
-        Settings {
-            SettingsView(state: state)
-        }
     }
 }
