@@ -95,7 +95,7 @@ Chaque composant a une responsabilité unique, une interface claire, et est test
 - **Rôle :** activer/désactiver le lancement au démarrage via `SMAppService.mainApp.register()` / `.unregister()`. Reflète l'état réel du système.
 
 ### 4.6 `NotificationService`
-- **Rôle :** notification brève au changement (« Disposition → Français ») si activée, et fournit l'état pour l'icône de barre de menus.
+- **Rôle :** notification brève au changement (libellé anglais, ex. « Switched to French ») si activée, et fournit l'état pour l'icône de barre de menus.
 
 ### 4.7 `AppState` (ObservableObject)
 - **Rôle :** point d'entrée unique reliant les composants pour SwiftUI ; expose l'état global, l'interrupteur marche/arrêt, l'état d'autorisation, la disposition courante.
@@ -104,31 +104,31 @@ Chaque composant a une responsabilité unique, une interface claire, et est test
 
 ## 5. Interface utilisateur (native macOS, conforme HIG, immersive)
 
-Langue : **français** (chaînes centralisées pour localisation future).
+Langue de l'interface : **anglais** (tous les libellés visibles — menus, onglets, boutons, messages — sont en anglais ; chaînes centralisées pour localisation future).
 
 ### 5.1 Barre de menus — `MenuBarExtra`
 - Icône SF Symbol (`keyboard`) dont l'état reflète : actif / suspendu / autorisation manquante (icône barrée).
-- Menu :
-  - En-tête : disposition actuelle + dernier clavier détecté.
-  - **Interrupteur global** « Basculement automatique » (toggle).
-  - « Réglages… » (⌘,) — ouvre la fenêtre de configuration.
-  - « Quitter ».
+- Menu (libellés en anglais) :
+  - En-tête : disposition actuelle + dernier clavier détecté (ex. « Current: French » / « Last: Apple Internal Keyboard »).
+  - **Interrupteur global** : toggle « Automatic Switching ».
+  - « Settings… » (⌘,) — ouvre la fenêtre de configuration.
+  - « Quit ».
 
 ### 5.2 Fenêtre Réglages — esthétique native immersive
 Style conforme HIG, avec une barre latérale d'onglets façon Réglages Système macOS (`TabView` style `.sidebar` ou sections `Form` groupées), matériaux translucides natifs, typographie système, espacements standard, SF Symbols, prise en charge clair/sombre automatique.
 
-- **Onglet « Claviers »** — cœur de la configuration :
-  - `Table` SwiftUI native listant chaque clavier détecté : Nom · Type (Intégré/Externe) · `Picker` de disposition (Français, U.S., U.S. International, Aucune…).
+- **Onglet « Keyboards »** — cœur de la configuration :
+  - `Table` SwiftUI native listant chaque clavier détecté : colonnes Name · Type (Built-in/External) · `Picker` de disposition (French, U.S., U.S. International, None…).
   - Indicateur visuel de l'appareil **actuellement actif** (mise en surbrillance temps réel).
   - Ligne en état d'erreur si une disposition mappée a été désinstallée.
-  - État vide soigné (« Aucun clavier détecté — vérifiez l'autorisation »).
-- **Onglet « Général »** :
-  - Lancer au démarrage (toggle → `LoginItemManager`).
-  - Activer la surveillance au lancement (toggle).
-  - Afficher les notifications (toggle).
-- **Onglet « Autorisations »** :
-  - État de l'autorisation « Surveillance des entrées » avec pastille de statut.
-  - Bouton « Ouvrir Réglages Système » (URL `x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent`) + instructions claires.
+  - État vide soigné (« No keyboards detected — check Input Monitoring permission »).
+- **Onglet « General »** :
+  - « Launch at login » (toggle → `LoginItemManager`).
+  - « Start monitoring on launch » (toggle).
+  - « Show notifications » (toggle).
+- **Onglet « Permissions »** :
+  - État de l'autorisation « Input Monitoring » avec pastille de statut.
+  - Bouton « Open System Settings » (URL `x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent`) + instructions claires.
 
 ### 5.3 Premier lancement
 Si l'autorisation est absente : panneau d'accueil expliquant pourquoi elle est nécessaire et bouton direct vers le bon volet des Réglages Système.
