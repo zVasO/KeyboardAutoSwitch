@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cat > /tmp/spm_test_probe/Package.swift << 'EOF'\\n// swift-tools-version: 5.9\\nimport PackageDescription\\n\\nlet package = Package(\\n    name: \\\"Probe\\\",\\n    platforms: [.macOS(.v14)],\\n  ...",
+  "error": "Exit code 1\n[0/1] Planning build\nBuilding for debugging...\n[0/3] Write swift-version--1AB21518FC5DEDBE.txt\n[1/2] Linking ProbePackageTests\nBuild complete! (0.17s)\nerror: Process '/Library/Developer/CommandLineTools/usr/libexec/swift/pm/swiftpm-testing-helper --test-bundle-path /private/tmp/spm_test_probe/.build/arm64-apple-macosx/debug/ProbePackageTests.xctest/Contents/MacOS/ProbePackageTests /private/tmp/spm_test_probe/.build/arm64-apple-macosx/debug/ProbePackageTests.xctest/Contents/MacOS/Prob...",
+  "timestamp": "2026-05-25T10:08:52.440Z",
+  "retry_count": 9
+}
