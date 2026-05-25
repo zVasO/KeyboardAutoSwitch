@@ -3,9 +3,18 @@ import KeyboardAutoSwitchCore
 
 @main
 struct KeyboardAutoSwitchApp: App {
+    @StateObject private var state = AppState()
+
     var body: some Scene {
-        MenuBarExtra("KeyboardAutoSwitch", systemImage: "keyboard") {
-            Text("Hello")
+        MenuBarExtra {
+            MenuBarContent(state: state)
+        } label: {
+            Image(systemName: state.menuBarSymbolName)
+        }
+        .menuBarExtraStyle(.menu)
+
+        Settings {
+            SettingsView(state: state)
         }
     }
 }
