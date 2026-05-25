@@ -39,7 +39,14 @@ struct KeyboardsTab: View {
                             .foregroundStyle(.secondary)
                     }
                     TableColumn("Layout") { device in
-                        LayoutPicker(state: state, deviceID: device.id)
+                        HStack(spacing: 6) {
+                            LayoutPicker(state: state, deviceID: device.id)
+                            if state.mappedLayoutMissing(for: device.id) {
+                                Image(systemName: "exclamationmark.triangle.fill")
+                                    .foregroundStyle(.orange)
+                                    .help("The selected layout is no longer installed")
+                            }
+                        }
                     }
                 }
             }
