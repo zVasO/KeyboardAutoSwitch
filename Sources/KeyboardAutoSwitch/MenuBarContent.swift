@@ -19,7 +19,7 @@ struct MenuBarContent: View {
         Divider()
 
         Button("Settings…") {
-            openSettings()
+            SettingsWindowController.shared.show(state: state)
         }
         .keyboardShortcut(",", modifiers: .command)
 
@@ -27,14 +27,5 @@ struct MenuBarContent: View {
             NSApplication.shared.terminate(nil)
         }
         .keyboardShortcut("q")
-    }
-
-    /// Opens the Settings window. `SettingsLink` is unreliable inside a `.menu`-style
-    /// `MenuBarExtra`, and because this is an accessory app (`LSUIElement`) macOS does
-    /// not bring it to the front on its own — so we activate explicitly, then trigger
-    /// the AppKit action the `Settings` scene installs on the responder chain.
-    private func openSettings() {
-        NSApp.activate(ignoringOtherApps: true)
-        NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
     }
 }
