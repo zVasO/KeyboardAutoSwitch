@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 import AppKit
+import Carbon
 
 /// Bridges the engine (SwitchCoordinator) and persistence (MappingStore) to SwiftUI.
 public final class AppState: ObservableObject {
@@ -23,6 +24,13 @@ public final class AppState: ObservableObject {
     private let inputSource: InputSourceManaging
     private let coordinator: SwitchCoordinator
     private let notifier = NotificationService()
+    private var inputSourceObserver: NSObjectProtocol?
+
+    deinit {
+        if let token = inputSourceObserver {
+            DistributedNotificationCenter.default().removeObserver(token)
+        }
+    }
 
     public init(store: MappingStore = MappingStore(),
                 inputSource: InputSourceManaging = InputSourceManager()) {
@@ -48,6 +56,16 @@ public final class AppState: ObservableObject {
             self?.lastDeviceName = device.productName
         }
         coordinator.onLayoutChanged = { [weak self] id in self?.currentLayoutID = id }
+
+        // Observe external input-source changes (e.g. ⌃Space, system menu)
+        // so statusLine stays accurate even when this app didn't trigger the switch.
+        inputSourceObserver = DistributedNotificationCenter.default().addObserver(
+            forName: Notification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String),
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.currentLayoutID = self?.inputSource.currentLayoutID()
+        }
 
         // Keep the persisted launchAtLogin flag in sync with the real system status.
         preferences.launchAtLogin = LoginItemManager.isEnabled
@@ -84,6 +102,10 @@ public final class AppState: ObservableObject {
 
     public func layoutID(for deviceID: String) -> String? {
         store.layoutID(for: deviceID)
+    }
+
+    public func mappedLayoutMissing(for deviceID: String) -> Bool {
+        LayoutAvailability.isMissing(layoutID: store.layoutID(for: deviceID), in: availableLayouts)
     }
 
     public func setLayout(_ layoutID: String?, for deviceID: String) {
