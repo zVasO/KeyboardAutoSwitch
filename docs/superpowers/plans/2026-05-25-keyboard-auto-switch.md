@@ -10,6 +10,12 @@
 
 **Conventions for every task:** exact file paths, complete code, TDD for pure logic, manual verification for system-integration layers (clearly marked), a commit at the end of each task. Run all `swift` commands from the repo root `/Users/vaso/Documents/GitHub/KeyboardAutoSwitch`.
 
+> **⚠️ TESTING ENVIRONMENT OVERRIDE (read before any test step).** This machine has Command Line Tools only (no Xcode), so **`swift test` does not work** (its runner needs XCTest, which ships with Xcode). Tests therefore use **swift-testing**, run through a dedicated **executable** target. This overrides every test code block and `swift test` command shown later in this document:
+> - Test files use swift-testing, NOT XCTest. Mapping: `import XCTest` → `import Foundation` + `import Testing`; `final class X: XCTestCase { func testFoo() }` → free `@Test func testFoo()`; `XCTAssertEqual(a, b)` → `#expect(a == b)`; `XCTAssertTrue(x)` → `#expect(x)`; `XCTAssertFalse(x)` → `#expect(!x)`; `XCTAssertNil(x)` → `#expect(x == nil)`; `XCTAssertNotNil(x)` → `#expect(x != nil)`; throwing tests stay `@Test func testFoo() throws`. Per-test setup like an `override func setUp()` becomes local `let` bindings inside each `@Test` function (or a fresh instance created at the top of each test).
+> - The test target is the executable `KeyboardAutoSwitchTests` (already configured in `Package.swift` with `path: "Tests/KeyboardAutoSwitchTests"` and the swift-testing unsafeFlags, plus `Tests/KeyboardAutoSwitchTests/main.swift` which calls `__swiftPMEntryPoint()`). Do not change `Package.swift`'s test wiring or `main.swift`.
+> - **Run tests with `swift run KeyboardAutoSwitchTests`** (runs ALL tests; exit 0 = pass, non-zero = fail). Ignore any `swift test --filter ...` command in the tasks below — just run `swift run KeyboardAutoSwitchTests` and look for your new test in the output.
+> - `make test` (Task 14) must therefore run `swift run KeyboardAutoSwitchTests`, not `swift test`.
+
 ---
 
 ## File Structure
@@ -1764,7 +1770,7 @@ build:
 	swift build
 
 test:
-	swift test
+	swift run KeyboardAutoSwitchTests
 
 app:
 	./scripts/build-app.sh
